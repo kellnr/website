@@ -1,6 +1,123 @@
 {
   "releases": [
     {
+      "version": "7.5.0",
+      "date": "2026-11-30",
+      "entries": [
+        {
+          "type": "Added",
+          "content": "admin banner functionality.",
+          "links": [
+            {
+              "label": "#1537",
+              "url": "https://github.com/kellnr/kellnr/pull/1537"
+            }
+          ]
+        },
+        {
+          "type": "Fixed",
+          "content": "show the admin banner right after login",
+          "links": [
+            {
+              "label": "#1543",
+              "url": "https://github.com/kellnr/kellnr/pull/1543"
+            }
+          ],
+          "scope": "ui"
+        },
+        {
+          "type": "Fixed",
+          "content": "reduce the load on the crates.io API",
+          "links": [
+            {
+              "label": "#1541",
+              "url": "https://github.com/kellnr/kellnr/pull/1541"
+            }
+          ],
+          "scope": "proxy"
+        },
+        {
+          "type": "Changed",
+          "content": "check the docs build env without depending on the host shell",
+          "links": [
+            {
+              "label": "#1539",
+              "url": "https://github.com/kellnr/kellnr/pull/1539"
+            }
+          ],
+          "scope": "docgen"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the cargo-minor-patch group with 4 updates",
+          "links": [
+            {
+              "label": "#1536",
+              "url": "https://github.com/kellnr/kellnr/pull/1536"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the npm-all group in /ui with 5 updates",
+          "links": [
+            {
+              "label": "#1534",
+              "url": "https://github.com/kellnr/kellnr/pull/1534"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the github-actions group with 3 updates",
+          "links": [
+            {
+              "label": "#1535",
+              "url": "https://github.com/kellnr/kellnr/pull/1535"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the cargo-minor-patch group with 4 updates",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the github-actions group with 3 updates",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "update npmDepsHash in flake.nix [dependabot skip]",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the npm-all group in /ui with 5 updates",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "native auditable release builds with syft SBOMs",
+          "links": [
+            {
+              "label": "#1532",
+              "url": "https://github.com/kellnr/kellnr/pull/1532"
+            }
+          ]
+        }
+      ],
+      "isLatest": true
+    },
+    {
       "version": "7.4.0",
       "date": "2026-11-21",
       "entries": [
@@ -97,8 +214,7 @@
           "content": "limit concurrent database tests to not exhaust the open-file limit",
           "links": []
         }
-      ],
-      "isLatest": true
+      ]
     },
     {
       "version": "7.3.0",
