@@ -854,4 +854,45 @@ export const configGroups: ConfigGroup[] = [
       },
     ],
   },
+  {
+    id: "config-banner-values",
+    title: "Banner",
+    entries: [
+      {
+        title: "Banner Enabled",
+        toml: "[banner] enabled",
+        envVar: "KELLNR_BANNER__ENABLED",
+        defaultValue: "false",
+        description: "Show a notice to every web UI user under the header, for example for a maintenance window. With authentication required, only logged in users see it. Kellnr refuses to start if the banner is enabled without a message.",
+      },
+      {
+        title: "Banner Title",
+        toml: "[banner] title",
+        envVar: "KELLNR_BANNER__TITLE",
+        defaultValue: "None",
+        description: "Optional title shown above the message.",
+      },
+      {
+        title: "Banner Message",
+        toml: "[banner] message",
+        envVar: "KELLNR_BANNER__MESSAGE",
+        defaultValue: "\"\"",
+        description: "Message of the banner in Markdown. Scripts, styles and forms are removed before it is shown.",
+      },
+      {
+        title: "Banner Severity",
+        toml: "[banner] severity",
+        envVar: "KELLNR_BANNER__SEVERITY",
+        defaultValue: "None",
+        description: "Color and icon of the banner: \"info\", \"warning\", \"error\" or \"success\". If not set, the banner has no icon.",
+      },
+      {
+        title: "Banner Dismissible",
+        toml: "[banner] dismissible",
+        envVar: "KELLNR_BANNER__DISMISSIBLE",
+        defaultValue: "true",
+        description: "Allow users to close the banner. A closed banner stays hidden in that browser until its title, message or severity changes.",
+      },
+    ],
+  },
 ];
