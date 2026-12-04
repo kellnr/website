@@ -24,7 +24,7 @@ export interface Sponsor {
 
 // Only public sponsors from https://github.com/sponsors/secana. Move sponsors
 // to the past ones when their sponsorship ends, to keep thanking them.
-export const sponsors: Sponsor[] = [{ login: "kujeger" }, { login: "nihirash" }, { login: "sukhmel" }];
+export const sponsors: Sponsor[] = [{ login: "chennin" }, { login: "kujeger" }, { login: "nihirash" }, { login: "sukhmel" }];
 
 // Ended monthly and one-time sponsorships
 export const pastSponsors: Sponsor[] = [
