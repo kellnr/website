@@ -49,6 +49,7 @@ const toc: TocItem[] = [
       { label: "Database Backend", hash: "#database" },
       { label: "Webhooks", hash: "#webhooks" },
       { label: "Toolchain Server", hash: "#toolchain" },
+      { label: "Metrics", hash: "#metrics" },
     ],
   },
   {
@@ -1452,6 +1453,211 @@ const activeHash = computed(() => (activeId.value ? `#${activeId.value}` : null)
               Only enable this feature if you have a specific need for private toolchain distribution.
             </CalloutBlock>
 
+            <SubHeader id="metrics">Metrics</SubHeader>
+            <TextBlock>
+              Kellnr can serve its metrics in the <b>Prometheus text format</b> at <code>/metrics</code> on the
+              Kellnr port. The endpoint is off by default.
+            </TextBlock>
+
+            <TextBlock>
+              <b>Enable the endpoint</b><br />
+              Enable the endpoint and set a token of at least 32 characters. Kellnr refuses to start if metrics are
+              enabled without a token. Create a token with <code>openssl rand -hex 32</code>:
+            </TextBlock>
+
+            <CodeBlock lang="toml">
+              [metrics]
+              enabled = true
+              token = "&lt;token&gt;"
+            </CodeBlock>
+
+            <TextBlock>
+              Or via environment variables, which is preferred for the token:
+            </TextBlock>
+
+            <CodeBlock lang="bash">
+              export KELLNR_METRICS__ENABLED=true
+              export KELLNR_METRICS__TOKEN=&lt;token&gt;
+            </CodeBlock>
+
+            <TextBlock>
+              <b>Access</b><br />
+              A scraper sends the token as <code>Authorization: Bearer &lt;token&gt;</code>. The token only opens the
+              metrics. Cargo tokens and UI logins do not open the endpoint. Without a valid token the answer is
+              <code>401</code>, with metrics disabled <code>404</code>.
+            </TextBlock>
+
+            <TextBlock>
+              <b>Prometheus configuration</b><br />
+              Store the token in a file readable by Prometheus and reference it in the scrape configuration. If
+              <code>origin.path</code> is set, <code>metrics_path</code> is <code>&lt;path&gt;/metrics</code>.
+            </TextBlock>
+
+            <CodeBlock lang="yaml">
+              scrape_configs:
+                - job_name: kellnr
+                  scheme: https
+                  metrics_path: /metrics
+                  authorization:
+                    type: Bearer
+                    credentials_file: /etc/prometheus/kellnr-metrics-token
+                  static_configs:
+                    - targets: ["kellnr.example.com"]
+            </CodeBlock>
+
+            <TextBlock>
+              <b>Available metrics</b>
+            </TextBlock>
+
+            <TableBlock>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Labels</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>kellnr_build_info</code></td>
+                  <td>gauge</td>
+                  <td><code>version</code></td>
+                  <td>Always 1; the label holds the Kellnr version</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_crates</code></td>
+                  <td>gauge</td>
+                  <td><code>origin</code></td>
+                  <td>Number of crates</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_crate_versions</code></td>
+                  <td>gauge</td>
+                  <td><code>origin</code></td>
+                  <td>Number of crate versions</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_crate_downloads</code></td>
+                  <td>gauge</td>
+                  <td><code>origin</code></td>
+                  <td>Sum of the download counts</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_crates_size_bytes</code></td>
+                  <td>gauge</td>
+                  <td>none</td>
+                  <td>Total size of all crate versions; versions of unknown size count as 0</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_doc_queue_length</code></td>
+                  <td>gauge</td>
+                  <td>none</td>
+                  <td>Rows in the docs build queue</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_webhook_queue_length</code></td>
+                  <td>gauge</td>
+                  <td>none</td>
+                  <td>Rows in the webhook delivery queue (waiting for the first try or a retry)</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_users</code></td>
+                  <td>gauge</td>
+                  <td>none</td>
+                  <td>Number of users</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_http_requests_total</code></td>
+                  <td>counter</td>
+                  <td><code>route</code>, <code>method</code>, <code>status</code></td>
+                  <td>Finished HTTP requests</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_http_request_duration_seconds</code></td>
+                  <td>histogram</td>
+                  <td><code>route</code>, <code>method</code></td>
+                  <td>Time until the response head is ready</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_proxy_cache_requests_total</code></td>
+                  <td>counter</td>
+                  <td><code>result</code></td>
+                  <td>crates.io downloads served from Kellnr's storage (hit) or fetched from crates.io (miss)</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_memory_cache_requests_total</code></td>
+                  <td>counter</td>
+                  <td><code>origin</code>, <code>result</code></td>
+                  <td>Crate file lookups answered by the in-memory cache (hit) or read from the storage (miss)</td>
+                </tr>
+                <tr>
+                  <td><code>kellnr_token_cache_requests_total</code></td>
+                  <td>counter</td>
+                  <td><code>result</code></td>
+                  <td>Token and basic auth lookups answered by the token cache (hit) or not (miss)</td>
+                </tr>
+              </tbody>
+            </TableBlock>
+
+            <TextBlock>
+              The label <code>origin</code> is <code>kellnr</code> for own crates and <code>cratesio</code> for proxied
+              crates. The label <code>result</code> is <code>hit</code> or <code>miss</code>. The label
+              <code>route</code> is the matched route template, for example
+              <code>/api/v1/crates/dl/{package}/{version}/download</code>,
+              <code>/api/v1/cratesio/dl/{package}/{version}/download</code>,
+              <code>/api/v1/crates/{a}/{b}/{package}</code> (sparse index), <code>/api/v1/health</code> or
+              <code>/api/v1/ui/crates</code>, and <code>other</code> if no route matched. The label
+              <code>method</code> is a standard HTTP method or <code>other</code>. The label
+              <code>status</code> is the numeric status code.
+            </TextBlock>
+
+            <TextBlock>
+              <b>Notes</b>
+              <ul>
+                <li>Counters start at zero when Kellnr restarts.</li>
+                <li>
+                  The download totals are gauges read from the database. Use the request counter to calculate
+                  rates.
+                </li>
+                <li>
+                  The series of a disabled cache are absent. Both proxy cache series (<code>hit</code> and
+                  <code>miss</code>) exist from startup with the value 0.
+                </li>
+                <li>
+                  With several replicas, the database gauges are equal on every replica (aggregate them with
+                  <code>max</code>). The counters are per replica (aggregate them with <code>sum</code>).
+                </li>
+                <li>
+                  With <code>origin.path</code> set, the <code>route</code> label omits the prefix and has the same
+                  values as without it. Only requests under the prefix are counted.
+                </li>
+                <li>
+                  The memory cache counts only lookups of existing crate files. A lookup that waits for a running
+                  load of the same file counts as a hit.
+                </li>
+              </ul>
+            </TextBlock>
+
+            <TextBlock>
+              <b>Example queries</b><br />
+              Queries for a Grafana dashboard:
+            </TextBlock>
+
+            <CodeBlock lang="bash">
+              # Requests per second by route
+              sum by (route) (rate(kellnr_http_requests_total[5m]))
+
+              # Share of server errors
+              sum(rate(kellnr_http_requests_total{status=~"5.."}[5m])) / sum(rate(kellnr_http_requests_total[5m]))
+
+              # 95th percentile latency by route
+              histogram_quantile(0.95, sum by (le, route) (rate(kellnr_http_request_duration_seconds_bucket[5m])))
+
+              # Proxy cache hit ratio
+              sum(rate(kellnr_proxy_cache_requests_total{result="hit"}[1h])) / sum(rate(kellnr_proxy_cache_requests_total[1h]))
+            </CodeBlock>
+
             <MainHeader id="cli" icon="console">Command Line Interface</MainHeader>
             <TextBlock>
               Kellnr provides a command line interface (CLI) to run and configure the server. The CLI supports
@@ -1612,6 +1818,11 @@ const activeHash = computed(() => (activeId.value ? `#${activeId.value}` : null)
                 <tr>
                   <td><code>--proxy-enabled</code></td>
                   <td>Enable crates.io proxy cache</td>
+                  <td>false</td>
+                </tr>
+                <tr>
+                  <td><code>--metrics-enabled</code></td>
+                  <td>Serve Prometheus metrics at /metrics</td>
                   <td>false</td>
                 </tr>
                 <tr>
