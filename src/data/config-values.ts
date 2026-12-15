@@ -895,4 +895,24 @@ export const configGroups: ConfigGroup[] = [
       },
     ],
   },
+  {
+    id: "config-metrics",
+    title: "Metrics",
+    entries: [
+      {
+        title: "Metrics Enabled",
+        toml: "[metrics] enabled",
+        envVar: "KELLNR_METRICS__ENABLED",
+        defaultValue: "false",
+        description: "Serve Prometheus metrics at /metrics. Kellnr refuses to start if metrics are enabled without a token of at least 32 characters.",
+      },
+      {
+        title: "Metrics Token",
+        toml: "[metrics] token",
+        envVar: "KELLNR_METRICS__TOKEN",
+        defaultValue: "None",
+        description: "Token a scraper sends as bearer token. It only gives access to the metrics, not to crates or the API. Prefer the environment variable over the config file.",
+      },
+    ],
+  },
 ];
