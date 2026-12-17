@@ -187,6 +187,18 @@ const activeHash = computed(() => (activeId.value ? `#${activeId.value}` : null)
                 images</a> page. There is a minimal image, which does not support building <i>rustdocs</i> with
               <i>kellnr</i>. However, uploading pre-built <i>rustdocs</i> is still possible. You find the minimal images
               here: <a href="https://github.com/kellnr/kellnr/pkgs/container/kellnr-minimal">Kellnr minimal images</a>.
+            </TextBlock>
+            <TextBlock>
+              To build <i>rustdocs</i>, the standard image contains the Rust toolchain and the build tools that the
+              build scripts of crates need, such as a C compiler, <i>clang</i> and <i>cmake</i>. They make the image
+              large, and vulnerability scanners report many findings in these packages. If you do not need
+              <i>rustdoc</i> builds, use the minimal image: it contains only Kellnr and a few runtime packages.
+            </TextBlock>
+            <TextBlock>
+              The images of the latest release are rebuilt every week with the current base images and operating
+              system packages, so security fixes arrive without a new Kellnr release. The rebuilt images carry the
+              same version tags, contain the same Kellnr binary and are attested like the images built at the
+              release. If you pin an image by its digest, update the digest to get the fixes.
               To check where an image comes from and what it contains, see
               <router-link to="#verify-releases">Verify Releases</router-link>.
             </TextBlock>
