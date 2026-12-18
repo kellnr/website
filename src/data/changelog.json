@@ -1,6 +1,35 @@
 {
   "releases": [
     {
+      "version": "7.6.1",
+      "date": "2026-12-18",
+      "entries": [
+        {
+          "type": "Changed",
+          "content": "rebuild the Docker images of the latest release weekly",
+          "links": [
+            {
+              "label": "#1562",
+              "url": "https://github.com/kellnr/kellnr/pull/1562"
+            }
+          ],
+          "scope": "release"
+        },
+        {
+          "type": "Changed",
+          "content": "install without recommended packages and drop rust-src",
+          "links": [
+            {
+              "label": "#1561",
+              "url": "https://github.com/kellnr/kellnr/pull/1561"
+            }
+          ],
+          "scope": "docker"
+        }
+      ],
+      "isLatest": true
+    },
+    {
       "version": "7.6.0",
       "date": "2026-12-15",
       "entries": [
@@ -235,8 +264,7 @@
           "links": [],
           "scope": "deps"
         }
-      ],
-      "isLatest": true
+      ]
     },
     {
       "version": "7.5.0",
