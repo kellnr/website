@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "id": "update-to-7-7-0-required",
+      "title": "Update to 7.7.0 required",
+      "url": "https://kellnr.io/blog/update-to-7-7-0-required",
+      "component": "Update770Required",
+      "published": "2026-12-21T12:00:00+00:00",
+      "category": "kellnr",
+      "summaryHtml": "Update to Kellnr 7.7.0 is required to continue to pull crate information from crates.io"
+    },
+    {
       "id": "kellnr-v7",
       "title": "Kellnr 7: What Changes and What to Check Before Upgrading",
       "url": "https://kellnr.io/blog/kellnr-v7",
