@@ -1,6 +1,120 @@
 {
   "releases": [
     {
+      "version": "7.7.0",
+      "date": "2026-12-21",
+      "entries": [
+        {
+          "type": "Added",
+          "content": "show a newer Kellnr release in the footer",
+          "links": [
+            {
+              "label": "#1572",
+              "url": "https://github.com/kellnr/kellnr/pull/1572"
+            }
+          ],
+          "scope": "web-ui"
+        },
+        {
+          "type": "Fixed",
+          "content": "request crates.io crate data without versions",
+          "links": [
+            {
+              "label": "#1571",
+              "url": "https://github.com/kellnr/kellnr/pull/1571"
+            }
+          ],
+          "scope": "web-ui"
+        },
+        {
+          "type": "Fixed",
+          "content": "adapt test images to the testcontainers 0.29 Image API",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump testcontainers from 0.28.0 to 0.29.2",
+          "links": [
+            {
+              "label": "#1567",
+              "url": "https://github.com/kellnr/kellnr/pull/1567"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "Merge branch 'main' into dependabot/cargo/main/testcontainers-0.29.2",
+          "links": []
+        },
+        {
+          "type": "Changed",
+          "content": "bump the npm-all group in /ui with 9 updates",
+          "links": [
+            {
+              "label": "#1565",
+              "url": "https://github.com/kellnr/kellnr/pull/1565"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump testcontainers from 0.28.0 to 0.29.2",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump taiki-e/install-action from 2.91.1 to 2.91.2 in the github-actions group",
+          "links": [
+            {
+              "label": "#1568",
+              "url": "https://github.com/kellnr/kellnr/pull/1568"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the cargo-minor-patch group with 8 updates",
+          "links": [
+            {
+              "label": "#1566",
+              "url": "https://github.com/kellnr/kellnr/pull/1566"
+            }
+          ],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "update npmDepsHash in flake.nix [dependabot skip]",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump taiki-e/install-action",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the cargo-minor-patch group with 8 updates",
+          "links": [],
+          "scope": "deps"
+        },
+        {
+          "type": "Changed",
+          "content": "bump the npm-all group in /ui with 9 updates",
+          "links": [],
+          "scope": "deps"
+        }
+      ],
+      "isLatest": true
+    },
+    {
       "version": "7.6.1",
       "date": "2026-12-18",
       "entries": [
@@ -26,8 +140,7 @@
           ],
           "scope": "docker"
         }
-      ],
-      "isLatest": true
+      ]
     },
     {
       "version": "7.6.0",
