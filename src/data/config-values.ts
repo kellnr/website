@@ -192,6 +192,13 @@ export const configGroups: ConfigGroup[] = [
         defaultValue: "true",
         description: "Show links to sponsor Kellnr in the web UI footer, on the settings page for admins and in the startup log. Set to false to hide all of them.",
       },
+      {
+        title: "Update Check Enabled",
+        toml: "[registry] update_check_enabled",
+        envVar: "KELLNR_REGISTRY__UPDATE_CHECK_ENABLED",
+        defaultValue: "true",
+        description: "Ask the GitHub API (api.github.com) for the latest Kellnr release at startup and once a day. If it is newer than the running version, the web UI footer links to its changelog. The request uses the proxy user-agent and timeouts and sends no data about the instance. If the check fails, nothing is shown. Set to false for instances without internet access or to make no request at all.",
+      },
     ],
   },
   {
